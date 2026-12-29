@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.stackdump
+.env
+.env.*
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
