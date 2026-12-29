@@ -2,6 +2,7 @@
 
   python challenge.py status                                  where I am today
   python challenge.py solved 5 "Two Sum" --topic Arrays --difficulty Easy --leetcode URL --striver URL
+  python challenge.py note 5 "binary search finally clicked"   the line on that day's page
   python challenge.py posted start URL                        or: posted finish URL
   python challenge.py submitted                               both links are on takeUforward
 """
@@ -13,7 +14,9 @@ from datetime import date, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PROBLEMS = HERE.parent / "projects/dsa/public/problems"
+BOOK = HERE.parent / "projects/dsa"
+PROBLEMS = BOOK / "public/problems"
+DAY_LINES = BOOK / "days.json"
 PROGRESS = HERE / "progress.json"
 START, DAYS, PER_DAY = date(2027, 1, 1), 45, 4
 TOPICS = ["Basics", "Sorting", "Arrays", "Binary Search", "Strings", "Linked List", "Recursion", "Bit Manipulation", "Stack & Queue",
@@ -93,6 +96,9 @@ def main():
     parser.add_argument("--today", type=date.fromisoformat, default=date.today(), help="pretend it is this date, such as 2027-01-05")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("status")
+    line = commands.add_parser("note")
+    line.add_argument("day", type=int, choices=range(1, DAYS + 1), metavar="day")
+    line.add_argument("text")
     one = commands.add_parser("solved")
     one.add_argument("day", type=int)
     one.add_argument("title")
@@ -111,6 +117,9 @@ def main():
         status(args.today)
     elif args.command == "solved":
         solved(args, args.today)
+    elif args.command == "note":
+        write(DAY_LINES, read(DAY_LINES, {}) | {str(args.day): args.text})
+        print(f"On the page of day {args.day}.")
     else:
         progress = read(PROGRESS, {})
         progress |= {args.which: args.url} if args.command == "posted" else {"submitted": args.today.isoformat()}
