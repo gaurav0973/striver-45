@@ -1,21 +1,35 @@
-# Commit45
+# Commit45: 45 days of DSA
 
-Everything for the challenge starts here. Double-click `start.cmd`, or open Claude Code in this folder.
+I'm solving [Striver's SDE Sheet](https://takeuforward.org/commit-45) in takeUforward's New Year challenge.
 
-**Every day**
-1. Type `/day`. Claude shows today's work and anything that is late.
-2. Solve the 4 problems yourself on takeUforward, before midnight.
-3. Tell Claude which ones you solved, with photos of your notes and solution. They go into the DSA book.
-4. Want a video? Say "make a Short about today".
+**1 January to 14 February 2027 · 4 problems a day · 180 problems**
 
-**Where things are**
+## See my work
 
-| Folder | For |
-|---|---|
-| `striver-45` | Running the challenge |
-| `projects\dsa` | The DSA book: your solved problems and progress |
-| `projects\workflows` | Video editing and templates |
+**[DSA Scratchbook](https://github.com/gaurav0973/dsa-scratchbook)** is a book you can flip through in the browser. Every problem gets one spread:
 
-**Dates:** start post 1 January · friends join by 10 January · last day 14 February · submit both links 15 to 17 February · winners 1 March.
+- the problem, in my own words
+- my handwritten notes and solution
+- time and space complexity
+- the mistakes I made
 
-Both posts need `#Commit45WithTUF`. Without them there is no reward.
+Its Commit45 page shows all 45 days, with the problems solved on each one.
+
+## My rules
+
+1. Solve all 4 problems on the day they unlock.
+2. Try each one myself before I look at a hint.
+3. Write every solution on my own.
+4. Write down what went wrong, not only what worked.
+
+## In this repo
+
+`challenge.py` counts my progress from the book:
+
+```
+python challenge.py status
+```
+
+It expects the book in `../projects/dsa`.
+
+`#Commit45WithTUF`

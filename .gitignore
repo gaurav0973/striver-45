@@ -1,8 +1,14 @@
+# Personal: stays on this computer
+.claude/
+CLAUDE.md
+personal/
+start.cmd
+
+# Temporary and secret files
 __pycache__/
 *.pyc
 *.stackdump
 .env
 .env.*
-.claude/settings.local.json
 Thumbs.db
 desktop.ini
